@@ -1,4 +1,3 @@
-from . import promo
 from .models import Order, Product, Review
 from .schemas import (
     CategoryRef,
@@ -17,15 +16,14 @@ def _ratings(p: Product) -> tuple[float, int]:
 
 
 def product_card(p: Product, storefront: bool = True) -> ProductCard:
-    """storefront=True applies live campaign pricing; admin screens pass False to edit stored prices."""
     rating, count = _ratings(p)
     return ProductCard(
         id=p.id,
         slug=p.slug,
         name=p.name,
         tagline=p.tagline,
-        price=promo.unit_price(p) if storefront else p.price,
-        compare_at_price=promo.compare_price(p) if storefront else p.compare_at_price,
+        price=p.price,
+        compare_at_price=p.compare_at_price,
         image=p.image,
         stock=p.stock,
         featured=p.featured,

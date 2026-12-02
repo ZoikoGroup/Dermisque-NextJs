@@ -11,7 +11,6 @@ export const SHOP: LinkGroup = {
     { label: "Hair Care", href: "/collections/hair-scalp" },
     { label: "Eye Care", href: "/collections/eye-care" },
     { label: "Top Rated", href: "/collections/top-rated" },
-    { label: "Black Friday Offers", href: "/black-friday" },
     { label: "View All Collections", href: "/collections" },
   ],
 };

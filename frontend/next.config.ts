@@ -12,6 +12,10 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
   },
+  async redirects() {
+    // the Black Friday 2026 campaign page was removed after the sale
+    return [{ source: "/black-friday", destination: "/shop", permanent: false }];
+  },
   experimental: {
     serverActions: { bodySizeLimit: "6mb" }, // admin image uploads
   },
