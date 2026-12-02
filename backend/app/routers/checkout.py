@@ -9,7 +9,7 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy import select, update
 from sqlalchemy.orm import Session
 
-from .. import payments, promo
+from .. import payments
 from ..config import settings
 from ..currency import rates
 from ..database import get_db
@@ -93,18 +93,15 @@ class PricedCart:
 
 
 def _price_cart(db: Session, items: list[CartLine], user_id: str, coupon_code: str | None) -> PricedCart:
-    """Merge duplicate lines and re-price everything from the database (incl. live campaign prices)."""
-    qty: dict[str, int] = {}
+    """Merge duplicate lines and re-price everything from the database."""
+    prod_qty: dict[str, int] = {}
     for line in items:
-        qty[line.id] = qty.get(line.id, 0) + line.quantity
-    bundle_qty = {k[len(promo.BUNDLE_PREFIX):]: q for k, q in qty.items() if promo.is_bundle_id(k)}
-    prod_qty = {k: q for k, q in qty.items() if not promo.is_bundle_id(k)}
+        prod_qty[line.id] = prod_qty.get(line.id, 0) + line.quantity
 
     products = {
         p.id: p
         for p in db.scalars(select(Product).where(Product.id.in_(prod_qty), Product.is_active.is_(True))).all()
     }
-    bundles = promo.resolve(db, list(bundle_qty)) if bundle_qty else {}
     need: dict[str, int] = {}
     by_id: dict[str, Product] = {}
     priced: list[tuple[PricedLine, int]] = []  # what the customer sees on the receipt
@@ -114,17 +111,7 @@ def _price_cart(db: Session, items: list[CartLine], user_id: str, coupon_code: s
             raise HTTPException(status.HTTP_400_BAD_REQUEST, "A product in your bag is no longer available")
         need[p.id] = need.get(p.id, 0) + q
         by_id[p.id] = p
-        priced.append((PricedLine(p.id, None, p.name, p.slug, p.image, promo.unit_price(p)), q))
-    for key, q in bundle_qty.items():
-        rb = bundles.get(key)
-        if not rb or not rb.complete:
-            raise HTTPException(status.HTTP_400_BAD_REQUEST, "A Black Friday set in your bag is no longer available")
-        if not promo.is_live():
-            raise HTTPException(status.HTTP_400_BAD_REQUEST, f"{rb.bundle.name} is only available during Black Friday")
-        for p in rb.products:
-            need[p.id] = need.get(p.id, 0) + q
-            by_id[p.id] = p
-        priced.append((PricedLine(None, rb.bundle.key, rb.name, None, rb.bundle.image, rb.price), q))
+        priced.append((PricedLine(p.id, None, p.name, p.slug, p.image, p.price), q))
     for pid, q in need.items():
         p = by_id[pid]
         if p.stock < q:

@@ -61,6 +61,11 @@ export const useCart = create<CartState>()(
     {
       name: "dq-cart",
       partialize: (s) => ({ items: s.items, coupon: s.coupon }),
+      // Black Friday sets ("bundle:..." lines) were only sold during the sale
+      merge: (saved, current) => {
+        const s = (saved ?? {}) as Partial<CartState>;
+        return { ...current, ...s, items: (s.items ?? []).filter((i) => !i.id.startsWith("bundle:")) };
+      },
     },
   ),
 );
