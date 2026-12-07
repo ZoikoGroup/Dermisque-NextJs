@@ -12,7 +12,7 @@ import type { ProductCardData } from "@/lib/types";
 
 export async function generateMetadata({ params }: PageProps<"/collections/[slug]">): Promise<Metadata> {
   const c = getCollection((await params).slug);
-  return c ? { title: c.name, description: c.description } : { title: "Collection not found" };
+  return c ? { title: c.name, description: c.description, alternates: { canonical: `/collections/${c.slug}` } } : { title: "Collection not found" };
 }
 
 async function load(c: Collection): Promise<{ products: ProductCardData[]; pairs: ProductCardData[] }> {

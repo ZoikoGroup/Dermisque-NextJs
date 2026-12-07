@@ -7,10 +7,19 @@ import { Reveal, Stagger, StaggerItem } from "@/components/ui/reveal";
 import { getBlogCategories, getBlogPosts } from "@/lib/blog";
 import { cn } from "@/lib/utils";
 
-export const metadata: Metadata = {
-  title: "The Journal — Skincare Tips & Ingredient Guides",
-  description: "Skincare routines, ingredient deep-dives and expert tips from the Dermisque team.",
-};
+export async function generateMetadata({ searchParams }: PageProps<"/blog">): Promise<Metadata> {
+  const sp = await searchParams;
+  const str = (k: string) => (typeof sp[k] === "string" ? (sp[k] as string) : "");
+  const base = {
+    title: "The Journal — Skincare Tips & Ingredient Guides",
+    description: "Skincare routines, ingredient deep-dives and expert tips from the Dermisque team.",
+  };
+  if (str("q") || str("tag")) return { ...base, robots: { index: false, follow: true } };
+  const qs = new URLSearchParams();
+  if (str("category")) qs.set("category", str("category"));
+  if (Number(str("page")) > 1) qs.set("page", str("page"));
+  return { ...base, alternates: { canonical: qs.size ? `/blog?${qs}` : "/blog" } };
+}
 
 const PAGE_SIZE = 9;
 

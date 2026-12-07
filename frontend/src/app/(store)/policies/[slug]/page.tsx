@@ -149,8 +149,9 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: PageProps<"/policies/[slug]">) {
-  const policy = policies[(await params).slug];
-  return { title: policy?.title ?? "Policy not found" };
+  const slug = (await params).slug;
+  const policy = policies[slug];
+  return policy ? { title: policy.title, alternates: { canonical: `/policies/${slug}` } } : { title: "Policy not found" };
 }
 
 export default async function PolicyPage({ params }: PageProps<"/policies/[slug]">) {

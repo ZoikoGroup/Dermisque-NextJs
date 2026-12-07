@@ -4,7 +4,7 @@ import { ArrowRight, Clock, Headset, Mail, MapPin, MessagesSquare, Network, Phon
 import { MessageForm } from "@/components/store/message-form";
 import { Reveal, Stagger, StaggerItem } from "@/components/ui/reveal";
 
-export const metadata = { title: "Contact Us" };
+export const metadata = { title: "Contact Us", alternates: { canonical: "/contact" } };
 
 const PHONES = ["+44 330 088 8958", "+1-800-699-4917"];
 const DISTRIBUTOR_TOPIC = "Distributor enquiry";

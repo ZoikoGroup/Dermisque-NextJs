@@ -10,7 +10,6 @@ export async function proxy(request: NextRequest) {
   const needsAuth =
     pathname.startsWith("/account") ||
     pathname.startsWith("/checkout") ||
-    pathname.startsWith("/order-success") ||
     pathname.startsWith("/admin");
 
   if (needsAuth && !session) {
@@ -33,5 +32,5 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/account/:path*", "/checkout/:path*", "/order-success/:path*", "/admin/:path*", "/login", "/register"],
+  matcher: ["/account/:path*", "/checkout/:path*", "/admin/:path*", "/login", "/register"],
 };
