@@ -5,7 +5,7 @@ import { api } from "@/lib/api";
 import { requireUser } from "@/lib/auth";
 import type { Address, User } from "@/lib/types";
 
-export const metadata: Metadata = { title: "Checkout" };
+export const metadata: Metadata = { title: "Checkout", robots: { index: false, follow: false } };
 
 export default async function CheckoutPage() {
   await requireUser("/checkout");

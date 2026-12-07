@@ -1,5 +1,8 @@
+import type { Metadata } from "next";
 import { AccountNav } from "@/components/account/account-nav";
 import { requireUser } from "@/lib/auth";
+
+export const metadata: Metadata = { robots: { index: false, follow: false } };
 
 export default async function AccountLayout({ children }: LayoutProps<"/account">) {
   const session = await requireUser("/account");

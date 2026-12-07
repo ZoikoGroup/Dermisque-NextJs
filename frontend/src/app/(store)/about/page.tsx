@@ -6,6 +6,7 @@ import { site } from "@/lib/site";
 
 export const metadata = {
   title: "About Us",
+  alternates: { canonical: "/about" },
   description:
     "Dermisque — Sum of Beauty. Our mission, our values of sustainability, cruelty-free practice and high-quality ingredients, and the journey behind our serums.",
 };

@@ -18,6 +18,7 @@ const jost = Jost({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.dermisque.com"),
   title: {
     default: "DERMISQUE | Premium Skincare & Hair Care Serums",
     template: "%s | Dermisque",

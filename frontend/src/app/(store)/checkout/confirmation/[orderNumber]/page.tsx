@@ -8,11 +8,11 @@ import { apiOrNull } from "@/lib/api";
 import { requireUser } from "@/lib/auth";
 import type { Order } from "@/lib/types";
 
-export const metadata: Metadata = { title: "Order confirmed" };
+export const metadata: Metadata = { title: "Order confirmed", robots: { index: false } };
 
-export default async function OrderSuccess({ params }: PageProps<"/order-success/[orderNumber]">) {
+export default async function OrderSuccess({ params }: PageProps<"/checkout/confirmation/[orderNumber]">) {
   const { orderNumber } = await params;
-  await requireUser(`/order-success/${orderNumber}`);
+  await requireUser(`/checkout/confirmation/${orderNumber}`);
   const order = await apiOrNull<Order>(`/api/account/orders/${encodeURIComponent(orderNumber)}`);
   if (!order) notFound();
 

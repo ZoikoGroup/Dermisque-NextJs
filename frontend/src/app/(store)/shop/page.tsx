@@ -7,10 +7,19 @@ import { ButtonLink } from "@/components/ui/button";
 import { Reveal, Stagger, StaggerItem } from "@/components/ui/reveal";
 import { getCategories, getProducts } from "@/lib/queries";
 
-export const metadata: Metadata = {
-  title: "Shop All Serums",
-  description: "Shop Dermisque 3X skincare and hair care serums by concern.",
-};
+export async function generateMetadata({ searchParams }: PageProps<"/shop">): Promise<Metadata> {
+  const sp = await searchParams;
+  const keys = Object.keys(sp);
+  // a single concern stays indexable until its /concerns/{slug} page exists
+  const concern = keys.length === 1 && typeof sp.concern === "string" ? sp.concern : null;
+  const canonical = keys.length === 0 ? "/shop" : concern ? `/shop?concern=${encodeURIComponent(concern)}` : null;
+  return {
+    title: "Shop All Serums",
+    description: "Shop Dermisque 3X skincare and hair care serums by concern.",
+    // search, filter and sort variants stay out of search results
+    ...(canonical ? { alternates: { canonical } } : { robots: { index: false, follow: true } }),
+  };
+}
 
 export default async function ShopPage({ searchParams }: PageProps<"/shop">) {
   const sp = await searchParams;

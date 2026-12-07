@@ -8,6 +8,7 @@ import { STEPS, type Answers } from "@/lib/skin-assessment";
 
 export const metadata = {
   title: "Free Skin Assessment",
+  alternates: { canonical: "/skin-assessment" },
   description: "Answer four quick questions about your skin and get a personalised 3-step Dermisque serum routine.",
 };
 

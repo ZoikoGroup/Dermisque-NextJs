@@ -7,6 +7,7 @@ import { CONSULT, LOWER, SHOP, type LinkGroup } from "@/lib/site-links";
 
 export const metadata = {
   title: "Site Map",
+  alternates: { canonical: "/site-map" },
   description: "Every page on the Dermisque website in one place.",
 };
 

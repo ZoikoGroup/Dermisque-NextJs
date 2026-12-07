@@ -1,8 +1,11 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import { Suspense } from "react";
 import Link from "next/link";
 import { FlaskConical, Heart, Layers, Rabbit, ShieldCheck, Sprout, UserRound, LockKeyhole } from "lucide-react";
 import { AuthTabs, LanguagePill } from "@/components/auth/auth-shell";
+
+export const metadata: Metadata = { robots: { index: false, follow: false } };
 
 const BADGES = [
   { icon: FlaskConical, label: ["Science-Backed", "Formulas"] },

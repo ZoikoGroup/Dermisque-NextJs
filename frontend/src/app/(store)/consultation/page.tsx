@@ -2,7 +2,7 @@ import { ClipboardList, MessageCircle, Sparkles } from "lucide-react";
 import { ConsultationForm } from "@/components/store/consultation-form";
 import { Reveal, Stagger, StaggerItem } from "@/components/ui/reveal";
 
-export const metadata = { title: "Free Consultation & Skin Assessment" };
+export const metadata = { title: "Free Consultation & Skin Assessment", alternates: { canonical: "/consultation" } };
 
 export default function ConsultationPage() {
   return (

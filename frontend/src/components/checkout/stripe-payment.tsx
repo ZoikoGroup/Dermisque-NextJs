@@ -22,7 +22,7 @@ import type { PlaceOrderInput } from "@/app/actions/store";
 
 export type PaymentConfig = { provider: "stripe" | "demo"; publishableKey: string | null };
 
-/** Saved before Stripe confirms, so /checkout/complete can place the order after a redirect. */
+/** Saved before Stripe confirms, so /checkout/payment-return can place the order after a redirect. */
 export const PENDING_ORDER_KEY = "dq-pending-order";
 export type PendingOrder = PlaceOrderInput & { paymentIntentId: string };
 

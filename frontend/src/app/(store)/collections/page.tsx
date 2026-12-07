@@ -6,6 +6,7 @@ import { COLLECTIONS, type Collection } from "@/lib/collections";
 
 export const metadata = {
   title: "Collections",
+  alternates: { canonical: "/collections" },
   description: "Browse Dermisque serums by category, routine and customer favourites.",
 };
 

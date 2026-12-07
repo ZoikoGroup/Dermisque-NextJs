@@ -5,6 +5,7 @@ import { site } from "@/lib/site";
 
 export const metadata = {
   title: "Careers",
+  alternates: { canonical: "/careers" },
   description: "Work with Dermisque: help us redefine beauty with science-led, cruelty-free skincare.",
 };
 

@@ -21,6 +21,7 @@ export async function generateMetadata({ params }: PageProps<"/product/[slug]">)
   return {
     title: p.name,
     description: p.tagline ?? p.description.slice(0, 150),
+    alternates: { canonical: `/product/${p.slug}` },
     openGraph: { images: [p.image] },
   };
 }

@@ -2,7 +2,7 @@ import { Faqs } from "@/components/product/product-tabs";
 import { ButtonLink } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/reveal";
 
-export const metadata = { title: "FAQs" };
+export const metadata = { title: "FAQs", alternates: { canonical: "/faqs" } };
 
 const groups = [
   {

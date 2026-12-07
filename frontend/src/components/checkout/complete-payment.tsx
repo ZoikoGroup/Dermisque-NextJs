@@ -36,7 +36,7 @@ export function CompletePayment() {
           sessionStorage.removeItem(PENDING_ORDER_KEY);
         } catch {}
         clear();
-        router.replace(`/order-success/${res.data.orderNumber}`);
+        router.replace(`/checkout/confirmation/${res.data.orderNumber}`);
       } else setError(res.error);
     });
   }, [params, router, clear]);

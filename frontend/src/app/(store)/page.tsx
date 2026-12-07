@@ -24,6 +24,8 @@ import { BlogCard } from "@/components/blog/blog-card";
 import { getBlogPosts } from "@/lib/blog";
 import { getCategories, getFeaturedProducts } from "@/lib/queries";
 
+export const metadata = { alternates: { canonical: "/" } };
+
 const concernImages: Record<string, string> = {
   "dull-skin": "/products/vitamin-c.webp",
   wrinkles: "/products/anti-aging.webp",

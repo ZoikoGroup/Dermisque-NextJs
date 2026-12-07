@@ -197,7 +197,7 @@ export function CheckoutForm({
           sessionStorage.removeItem(PENDING_ORDER_KEY);
         } catch {}
         clear();
-        router.push(`/order-success/${res.data.orderNumber}`);
+        router.push(`/checkout/confirmation/${res.data.orderNumber}`);
       } else toast.error(res.error);
     });
   };
@@ -217,13 +217,13 @@ export function CheckoutForm({
     const intent = await openIntent(input);
     if (!intent) return null;
     try {
-      // some methods (Klarna, bank apps) leave the site; /checkout/complete finishes the order on return
+      // some methods (Klarna, bank apps) leave the site; /checkout/payment-return finishes the order on return
       sessionStorage.setItem(PENDING_ORDER_KEY, JSON.stringify({ ...input, paymentIntentId: intent.paymentIntentId }));
     } catch {}
     const { error, paymentIntent } = await s.stripe.confirmPayment({
       elements: s.elements,
       clientSecret: intent.clientSecret,
-      confirmParams: { return_url: `${window.location.origin}/checkout/complete` },
+      confirmParams: { return_url: `${window.location.origin}/checkout/payment-return` },
       redirect: "if_required",
     });
     if (error) {
