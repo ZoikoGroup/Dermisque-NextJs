@@ -29,6 +29,9 @@ export const metadata: Metadata = {
     description: site.description,
     images: ["/logo.png"],
   },
+  verification: {
+    google: "_wq447OD3W8fTCZcOrhEyzZKTKzZGPpYA9-Rxw78ON8",
+  },
 };
 
 export const viewport: Viewport = {
