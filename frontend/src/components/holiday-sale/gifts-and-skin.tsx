@@ -2,22 +2,25 @@
 
 import Link from "next/link";
 import { toast } from "sonner";
+import { usePrice } from "@/components/store/currency-provider";
+import { bundleCartItem, type DealBundle, type HolidaySale } from "@/lib/holiday-sale";
 import { useCart } from "@/store/cart";
 import { GIFT_SETS, SKIN_CATEGORIES, type GiftSet } from "./data";
 
-export function GiftsAndSkinSection() {
+export function GiftsAndSkinSection({ sale }: { sale: HolidaySale }) {
   const add = useCart((s) => s.add);
+  const formatPrice = usePrice();
+  // a gift set is only shown when the API offers it (every serum in it is in the catalogue)
+  const byKey = new Map(sale.bundles.map((b) => [b.key, b]));
+  const gifts = GIFT_SETS.flatMap((look) => {
+    const deal = byKey.get(look.key);
+    return deal ? [{ look, deal }] : [];
+  });
 
-  function handleAddGift(gift: GiftSet) {
-    add({
-      id: gift.id,
-      slug: gift.id.replace("holiday-gift:", ""),
-      name: `${gift.name} (Holiday gift set)`,
-      price: gift.saleCents,
-      image: gift.image,
-      stock: 50,
-    });
-    toast.success(`${gift.name} added to basket`);
+  function handleAddGift(look: GiftSet, deal: DealBundle) {
+    if (deal.stock <= 0) return;
+    add(bundleCartItem(deal));
+    toast.success(`${look.name} added to basket`);
   }
 
   return (
@@ -45,7 +48,7 @@ export function GiftsAndSkinSection() {
           <div className="flex flex-col justify-between gap-[20px] lg:flex-row lg:items-end">
             <div className="flex flex-col gap-[10px]">
               <p className="font-[family-name:var(--font-dm-sans)] text-[12px] font-semibold uppercase tracking-[0.28em] text-[#5C6A63]">
-                Giftable sets · 50% off
+                Giftable sets · {sale.bundlePct}% off
               </p>
               <h2 className="font-[family-name:var(--font-cormorant)] text-[40px] font-medium leading-none text-[#16201C] sm:text-[56px]">
                 Wrapped &amp; <em className="font-medium italic text-[#B3263A]">ready to give</em>
@@ -58,9 +61,9 @@ export function GiftsAndSkinSection() {
           </div>
 
           <div className="grid grid-cols-1 justify-items-center gap-[34px] lg:grid-cols-2">
-            {GIFT_SETS.map((gift) => (
+            {gifts.map(({ look: gift, deal }) => (
               <article
-                key={gift.id}
+                key={gift.key}
                 className="relative flex w-full max-w-[545px] flex-col items-center rounded-[6px] bg-white pb-[30px] shadow-[0_30px_60px_0_rgba(90,40,30,0.12)] lg:h-[804.72px]"
               >
                 {/* Top pastel header strip + ribbon */}
@@ -102,25 +105,25 @@ export function GiftsAndSkinSection() {
                 </h3>
 
                 <ul className="mt-[11px] flex w-full flex-col items-center">
-                  {gift.items.map((item) => (
+                  {deal.items.map((item) => (
                     <li
-                      key={item}
+                      key={item.slug}
                       className="text-center font-[family-name:var(--font-dm-sans)] text-[14px] font-normal leading-[1.6] text-[#5A4A44]"
                     >
-                      {item}
+                      {item.name}
                     </li>
                   ))}
                 </ul>
 
                 <div className="mt-[10px] flex flex-wrap items-center justify-center gap-[12px]">
                   <span className="font-[family-name:var(--font-dm-sans)] text-[16px] font-normal leading-[1.6] text-[#A08F86] line-through">
-                    {gift.regularPrice}
+                    {formatPrice(deal.regularPrice)}
                   </span>
                   <span className="font-[family-name:var(--font-dm-sans)] text-[30px] font-bold leading-none text-[#0E3B32]">
-                    {gift.salePrice}
+                    {formatPrice(deal.price)}
                   </span>
                   <span className="inline-flex items-center rounded-full bg-[#B3263A] px-[10px] py-[3px] font-[family-name:var(--font-dm-sans)] text-[12px] font-bold leading-tight text-white">
-                    50% OFF
+                    {sale.bundlePct}% OFF
                   </span>
                 </div>
 
@@ -130,10 +133,11 @@ export function GiftsAndSkinSection() {
 
                 <button
                   type="button"
-                  onClick={() => handleAddGift(gift)}
-                  className="mt-[16px] inline-flex h-[52px] cursor-pointer items-center justify-center rounded-full bg-[#0E3B32] px-[30px] font-[family-name:var(--font-dm-sans)] text-[14px] font-bold tracking-[0.06em] text-white transition-opacity hover:opacity-95"
+                  onClick={() => handleAddGift(gift, deal)}
+                  disabled={deal.stock <= 0}
+                  className="mt-[16px] inline-flex h-[52px] cursor-pointer items-center justify-center rounded-full bg-[#0E3B32] px-[30px] font-[family-name:var(--font-dm-sans)] text-[14px] font-bold tracking-[0.06em] text-white transition-opacity hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-50"
                 >
-                  Add set to basket
+                  {deal.stock > 0 ? "Add set to basket" : "Sold out"}
                 </button>
               </article>
             ))}

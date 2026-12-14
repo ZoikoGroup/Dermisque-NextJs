@@ -1,40 +1,29 @@
+/** Look of a serum card; prices come from the API (matched on slug). */
 export type SingleSerum = {
   slug: string;
   titleLines: string[];
   fullName: string;
   category: string;
-  regularPrice: string;
-  salePrice: string;
-  saleCents: number;
-  savingsText: string;
   image: string;
   cardBg: string;
   imgGradientEnd: string;
 };
 
-export type BundleItemLine = {
-  name: string;
-  price: string;
-};
-
+/** Look of a bundle card; its contents and prices come from the API (matched on key). */
 export type HolidayBundle = {
-  id: string;
+  key: string;
   number: string;
   name: string;
   nameLines?: string[];
   subtitle: string;
   badge?: string;
   image: string;
-  items: BundleItemLine[];
-  regularPrice: string;
-  salePrice: string;
-  saleCents: number;
-  savingsText: string;
   bestValue?: boolean;
 };
 
+/** Look of a gift-set card; its contents and prices come from the API (matched on key). */
 export type GiftSet = {
-  id: string;
+  key: string;
   name: string;
   eyebrow: string;
   image: string;
@@ -42,10 +31,6 @@ export type GiftSet = {
   imageHeight: number;
   headerBg: string;
   ribbonGradient: string;
-  items: string[];
-  regularPrice: string;
-  salePrice: string;
-  saleCents: number;
   disclaimer: string;
 };
 
@@ -88,10 +73,6 @@ export const SINGLE_SERUMS: SingleSerum[] = [
     titleLines: ["Dermisque 3X Vitamin C Face", "Serum"],
     fullName: "Dermisque 3X Vitamin C Face Serum",
     category: "Face serum",
-    regularPrice: "$24.00",
-    salePrice: "$14.40",
-    saleCents: 1440,
-    savingsText: "Save $9.60 · 40% off",
     image: "/holiday-sale/products/vitamin-c-face-serum.png",
     cardBg: "#FFFAEA",
     imgGradientEnd: "#FFFAEA",
@@ -101,10 +82,6 @@ export const SINGLE_SERUMS: SingleSerum[] = [
     titleLines: ["Dermisque 3X Lip Serum"],
     fullName: "Dermisque 3X Lip Serum",
     category: "Lip serum",
-    regularPrice: "$20.00",
-    salePrice: "$12.00",
-    saleCents: 1200,
-    savingsText: "Save $8.00 · 40% off",
     image: "/holiday-sale/products/lip-serum.png",
     cardBg: "#FFF8EA",
     imgGradientEnd: "#FFF8EA",
@@ -114,10 +91,6 @@ export const SINGLE_SERUMS: SingleSerum[] = [
     titleLines: ["Dermisque 3X Skin Brightening", "Face Serum"],
     fullName: "Dermisque 3X Skin Brightening Face Serum",
     category: "Face serum",
-    regularPrice: "$28.00",
-    salePrice: "$16.80",
-    saleCents: 1680,
-    savingsText: "Save $11.20 · 40% off",
     image: "/holiday-sale/products/skin-brightening-face-serum.png",
     cardBg: "#FCF5FF",
     imgGradientEnd: "#FCF5FF",
@@ -127,10 +100,6 @@ export const SINGLE_SERUMS: SingleSerum[] = [
     titleLines: ["Dermisque 3X Anti-Aging Face", "Serum"],
     fullName: "Dermisque 3X Anti-Aging Face Serum",
     category: "Face serum",
-    regularPrice: "$26.00",
-    salePrice: "$15.60",
-    saleCents: 1560,
-    savingsText: "Save $10.40 · 40% off",
     image: "/holiday-sale/products/anti-aging-face-serum.png",
     cardBg: "#F0F8FC",
     imgGradientEnd: "#F0F8FC",
@@ -140,10 +109,6 @@ export const SINGLE_SERUMS: SingleSerum[] = [
     titleLines: ["Dermisque 3X Skin Hydrating Face", "Serum"],
     fullName: "Dermisque 3X Skin Hydrating Face Serum",
     category: "Face serum",
-    regularPrice: "$26.00",
-    salePrice: "$15.60",
-    saleCents: 1560,
-    savingsText: "Save $10.40 · 40% off",
     image: "/holiday-sale/products/skin-hydrating-face-serum.png",
     cardBg: "#EEF8FB",
     imgGradientEnd: "#EEF8FB",
@@ -153,10 +118,6 @@ export const SINGLE_SERUMS: SingleSerum[] = [
     titleLines: ["Dermisque 3X Gluta Glow Face", "Serum"],
     fullName: "Dermisque 3X Gluta Glow Face Serum",
     category: "Face serum",
-    regularPrice: "$26.00",
-    salePrice: "$15.60",
-    saleCents: 1560,
-    savingsText: "Save $10.40 · 40% off",
     image: "/holiday-sale/products/gluta-glow-face-serum.png",
     cardBg: "#FFF4EC",
     imgGradientEnd: "#FFF4EC",
@@ -166,10 +127,6 @@ export const SINGLE_SERUMS: SingleSerum[] = [
     titleLines: ["Dermisque 3X Aloe Glow Face", "Serum"],
     fullName: "Dermisque 3X Aloe Glow Face Serum",
     category: "Face serum",
-    regularPrice: "$24.00",
-    salePrice: "$14.40",
-    saleCents: 1440,
-    savingsText: "Save $9.60 · 40% off",
     image: "/holiday-sale/products/aloe-glow-face-serum.png",
     cardBg: "#F1F8EC",
     imgGradientEnd: "#F1F8EC",
@@ -179,10 +136,6 @@ export const SINGLE_SERUMS: SingleSerum[] = [
     titleLines: ["Dermisque 3X Dark Spot Corrector", "Face Serum"],
     fullName: "Dermisque 3X Dark Spot Corrector Face Serum",
     category: "Face serum",
-    regularPrice: "$26.00",
-    salePrice: "$15.60",
-    saleCents: 1560,
-    savingsText: "Save $10.40 · 40% off",
     image: "/holiday-sale/products/dark-spot-corrector-face-serum.png",
     cardBg: "#FFF6E6",
     imgGradientEnd: "#FFF6E6",
@@ -192,10 +145,6 @@ export const SINGLE_SERUMS: SingleSerum[] = [
     titleLines: ["Dermisque 3X Skin Exfoliating", "Face Serum"],
     fullName: "Dermisque 3X Skin Exfoliating Face Serum",
     category: "Face serum",
-    regularPrice: "$26.00",
-    salePrice: "$15.60",
-    saleCents: 1560,
-    savingsText: "Save $10.40 · 40% off",
     image: "/holiday-sale/products/skin-exfoliating-face-serum.png",
     cardBg: "#F2F7EC",
     imgGradientEnd: "#F2F7EC",
@@ -205,10 +154,6 @@ export const SINGLE_SERUMS: SingleSerum[] = [
     titleLines: ["Dermisque 3X Hair Growth Hair", "Serum"],
     fullName: "Dermisque 3X Hair Growth Hair Serum",
     category: "Hair serum",
-    regularPrice: "$28.00",
-    salePrice: "$16.80",
-    saleCents: 1680,
-    savingsText: "Save $11.20 · 40% off",
     image: "/holiday-sale/products/hair-growth-serum.png",
     cardBg: "#EDF7FB",
     imgGradientEnd: "#EDF7FB",
@@ -218,10 +163,6 @@ export const SINGLE_SERUMS: SingleSerum[] = [
     titleLines: ["Dermisque 3X Anti Gray Hair", "Serum"],
     fullName: "Dermisque 3X Anti Gray Hair Serum",
     category: "Hair serum",
-    regularPrice: "$28.00",
-    salePrice: "$16.80",
-    saleCents: 1680,
-    savingsText: "Save $11.20 · 40% off",
     image: "/holiday-sale/products/anti-gray-hair-serum.png",
     cardBg: "#F2F2F2",
     imgGradientEnd: "#F2F2F2",
@@ -230,108 +171,55 @@ export const SINGLE_SERUMS: SingleSerum[] = [
 
 export const HOLIDAY_BUNDLES: HolidayBundle[] = [
   {
-    id: "holiday-bundle:glow-duo",
+    key: "glow-duo",
     number: "01",
     name: "Glow Duo",
     subtitle: "Vitamin C + Brightening",
     image: "/holiday-sale/bundles/glow-duo.png",
-    items: [
-      { name: "3X Vitamin C Face Serum", price: "£24.00" },
-      { name: "3X Skin Brightening Face Serum", price: "£28.00" },
-    ],
-    regularPrice: "£52.00",
-    salePrice: "£26.00",
-    saleCents: 2600,
-    savingsText: "You save £26.00",
   },
   {
-    id: "holiday-bundle:lip-glow-duo",
+    key: "lip-glow-duo",
     number: "02",
     name: "Lip & Glow Duo",
     subtitle: "Lip + Gluta Glow",
     image: "/holiday-sale/bundles/lip-glow-duo.png",
-    items: [
-      { name: "3X Lip Serum", price: "£20.00" },
-      { name: "3X Gluta Glow Face Serum", price: "£26.00" },
-    ],
-    regularPrice: "£46.00",
-    salePrice: "£23.00",
-    saleCents: 2300,
-    savingsText: "You save £23.00",
   },
   {
-    id: "holiday-bundle:even-tone-trio",
+    key: "even-tone-trio",
     number: "03",
     name: "Even Tone Trio",
     subtitle: "Brightening + Dark Spot + Vitamin C",
     image: "/holiday-sale/bundles/even-tone-trio.png",
-    items: [
-      { name: "3X Skin Brightening Face Serum", price: "£28.00" },
-      { name: "3X Dark Spot Corrector Face Serum", price: "£26.00" },
-      { name: "3X Vitamin C Face Serum", price: "£24.00" },
-    ],
-    regularPrice: "£78.00",
-    salePrice: "£39.00",
-    saleCents: 3900,
-    savingsText: "You save £39.00",
   },
   {
-    id: "holiday-bundle:fresh-skin-trio",
+    key: "fresh-skin-trio",
     number: "04",
     name: "Fresh Skin Trio",
     subtitle: "Hydrating + Aloe Glow + Exfoliating",
     image: "/holiday-sale/bundles/fresh-skin-trio.png",
-    items: [
-      { name: "3X Skin Hydrating Face Serum", price: "£26.00" },
-      { name: "3X Aloe Glow Face Serum", price: "£24.00" },
-      { name: "3X Skin Exfoliating Face Serum", price: "£26.00" },
-    ],
-    regularPrice: "£76.00",
-    salePrice: "£38.00",
-    saleCents: 3800,
-    savingsText: "You save £38.00",
   },
   {
-    id: "holiday-bundle:hair-care-duo",
+    key: "hair-care-duo",
     number: "05",
     name: "Hair Care Duo",
     subtitle: "Hair Growth + Anti Gray",
     image: "/holiday-sale/bundles/hair-care-duo.png",
-    items: [
-      { name: "3X Hair Growth Hair Serum", price: "£28.00" },
-      { name: "3X Anti Gray Hair Serum", price: "£28.00" },
-    ],
-    regularPrice: "£56.00",
-    salePrice: "£28.00",
-    saleCents: 2800,
-    savingsText: "You save £28.00",
   },
   {
-    id: "holiday-bundle:complete-face-ritual",
+    key: "complete-face-ritual",
     number: "06",
     name: "Complete Face Ritual",
     nameLines: ["Complete Face", "Ritual"],
     subtitle: "5 face serums in one set",
     badge: "BEST VALUE",
     image: "/holiday-sale/bundles/complete-face-ritual.png",
-    items: [
-      { name: "3X Vitamin C Face Serum", price: "£24.00" },
-      { name: "3X Skin Brightening Face Serum", price: "£28.00" },
-      { name: "3X Skin Hydrating Face Serum", price: "£26.00" },
-      { name: "3X Dark Spot Corrector Face Serum", price: "£26.00" },
-      { name: "3X Skin Exfoliating Face Serum", price: "£26.00" },
-    ],
-    regularPrice: "£130.00",
-    salePrice: "£65.00",
-    saleCents: 6500,
-    savingsText: "You save £65.00",
     bestValue: true,
   },
 ];
 
 export const GIFT_SETS: GiftSet[] = [
   {
-    id: "holiday-gift:radiance-set",
+    key: "radiance-set",
     name: "The Radiance Set",
     eyebrow: "GIFTABLE SET",
     image: "/holiday-sale/gifts/radiance-set.png",
@@ -339,18 +227,10 @@ export const GIFT_SETS: GiftSet[] = [
     imageHeight: 433.55,
     headerBg: "#E9DDF3",
     ribbonGradient: "linear-gradient(0deg, #B3263A 58%, #4D1019 100%)",
-    items: [
-      "Dermisque 3X Vitamin C Face Serum",
-      "Dermisque 3X Skin Brightening Face Serum",
-      "Dermisque 3X Skin Hydrating Face Serum",
-    ],
-    regularPrice: "£78.00",
-    salePrice: "£39.00",
-    saleCents: 3900,
     disclaimer: "Gift set contents and stock confirmed at checkout. Delivery charged separately.",
   },
   {
-    id: "holiday-gift:glow-set",
+    key: "glow-set",
     name: "The Glow Set",
     eyebrow: "GIFTABLE SET",
     image: "/holiday-sale/gifts/glow-set.png",
@@ -358,14 +238,6 @@ export const GIFT_SETS: GiftSet[] = [
     imageHeight: 421,
     headerBg: "#DCEBD3",
     ribbonGradient: "#B3263A",
-    items: [
-      "Dermisque 3X Aloe Glow Face Serum",
-      "Dermisque 3X Lip Serum",
-      "Dermisque 3X Anti-Aging Face Serum",
-    ],
-    regularPrice: "£70.00",
-    salePrice: "£35.00",
-    saleCents: 3500,
     disclaimer: "Gift set contents and stock confirmed at checkout. Delivery charged separately.",
   },
 ];
@@ -448,9 +320,9 @@ export const CALENDAR_DAYS: CalendarDay[] = [
 
 export const OFFER_TERMS: OfferTerm[] = [
   {
-    icon: "£",
+    icon: "$",
     title: "Prices",
-    description: "Shown in £ and include VAT.",
+    description: "Shown in your chosen currency (USD or GBP) and include VAT.",
   },
   {
     icon: "12",

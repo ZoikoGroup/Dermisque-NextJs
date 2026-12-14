@@ -26,6 +26,8 @@ type CartState = {
   setCoupon: (code: string | null) => void;
 };
 
+const RETIRED_LINE = /^(bundle|holiday-bundle|holiday-gift|holiday-single):/;
+
 export const useCart = create<CartState>()(
   persist(
     (set) => ({
@@ -61,10 +63,11 @@ export const useCart = create<CartState>()(
     {
       name: "dq-cart",
       partialize: (s) => ({ items: s.items, coupon: s.coupon }),
-      // Black Friday sets ("bundle:..." lines) were only sold during the sale
+      // Drop lines that can no longer be bought: Black Friday sets ("bundle:...") and the
+      // placeholder ids an early holiday-sale page used before its sets were priced by the API
       merge: (saved, current) => {
         const s = (saved ?? {}) as Partial<CartState>;
-        return { ...current, ...s, items: (s.items ?? []).filter((i) => !i.id.startsWith("bundle:")) };
+        return { ...current, ...s, items: (s.items ?? []).filter((i) => !RETIRED_LINE.test(i.id)) };
       },
     },
   ),
