@@ -22,7 +22,8 @@ import { SectionHeading } from "@/components/ui/misc";
 import { Reveal, Stagger, StaggerItem } from "@/components/ui/reveal";
 import { BlogCard } from "@/components/blog/blog-card";
 import { getBlogPosts } from "@/lib/blog";
-import { getCategories, getFeaturedProducts } from "@/lib/queries";
+import { getCategories, getFeaturedProducts, getHolidaySale } from "@/lib/queries";
+import { HolidaySalePopup } from "@/components/holiday-sale/popup";
 
 export const metadata = { alternates: { canonical: "/" } };
 
@@ -47,14 +48,25 @@ const trust = [
 ];
 
 export default async function HomePage() {
-  const [featured, categories, journal] = await Promise.all([
+  const [featured, categories, journal, holiday] = await Promise.all([
     getFeaturedProducts(8),
     getCategories(),
     getBlogPosts({ pageSize: 3 }).catch(() => null),
+    getHolidaySale().catch(() => null), // the home page still renders if the campaign API is down
   ]);
 
   return (
     <>
+      {holiday && (
+        <HolidaySalePopup
+          campaign={{
+            startsAt: holiday.startsAt,
+            endsAt: holiday.endsAt,
+            singlePct: holiday.singlePct,
+            bundlePct: holiday.bundlePct,
+          }}
+        />
+      )}
       <Hero />
 
       {/* Trust strip */}
