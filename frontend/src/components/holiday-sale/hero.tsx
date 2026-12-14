@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { ANNOUNCEMENT_TEXT } from "./data";
 
 const ORNAMENTS = [
@@ -88,45 +89,66 @@ export function HolidayHero() {
           "radial-gradient(circle at 70% 10%, rgba(31, 90, 76, 1) 0%, rgba(31, 90, 76, 0) 55%), radial-gradient(ellipse 65% 150% at 65.4% 50%, rgba(0, 188, 153, 1) 0%, rgba(3, 57, 47, 1) 35.1%)",
       }}
     >
-      {/* Hero photographic glow + bottle + model (exported with 100px progressive blur margin from Figma) */}
+      {/* Hero photographic glow + bottle + model (WebP, sized to exact 1x render dimensions) */}
       <style>{`
         .holiday-hero-img {
-          top: -101px;
-          right: -101px;
-          width: 1166px;
-          height: 965px;
+          width: 100%;
+          height: 320px;
+          object-fit: cover;
+          object-position: top;
+          opacity: 0.4;
         }
-        @media (max-width: 1439px) {
+        @media (min-width: 640px) {
           .holiday-hero-img {
-            right: auto;
+            height: 380px;
+          }
+        }
+        @media (min-width: 1024px) {
+          .holiday-hero-img {
+            position: absolute;
+            top: -101px;
             left: calc(50% - 346px);
+            width: 1166px;
+            height: 965px;
+            max-width: none;
+            object-fit: fill;
+            opacity: 1;
+          }
+        }
+        @media (min-width: 1440px) {
+          .holiday-hero-img {
+            left: auto;
+            right: -101px;
           }
         }
       `}</style>
-      <img
-        src="/holiday-sale/hero-bg.png"
+      <Image
+        src="/holiday-sale/hero-bg.webp"
         alt=""
         aria-hidden="true"
-        className="holiday-hero-img pointer-events-none hidden select-none lg:block lg:absolute lg:max-w-none"
-      />
-      {/* Mobile / tablet hero image fallback */}
-      <img
-        src="/holiday-sale/hero-bg.png"
-        alt=""
-        aria-hidden="true"
-        className="pointer-events-none block h-[320px] w-full object-cover object-top opacity-40 sm:h-[380px] lg:hidden"
+        width={1166}
+        height={965}
+        priority
+        sizes="(min-width: 1024px) 1166px, 100vw"
+        className="holiday-hero-img pointer-events-none block select-none"
       />
 
       {/* Corner SALE ribbon */}
       <div aria-hidden="true" className="pointer-events-none absolute left-0 top-0 z-20">
-        <img
+        <Image
           src="/holiday-sale/ribbon-hero-1.svg"
           alt=""
+          width={132}
+          height={215}
+          unoptimized
           className="absolute left-[1px] top-[-0.5px] h-[215px] w-[132px] max-w-none"
         />
-        <img
+        <Image
           src="/holiday-sale/ribbon-hero-2.svg"
           alt=""
+          width={110}
+          height={40}
+          unoptimized
           className="absolute left-[59.5px] top-[38.5px] h-[39.5px] w-[109.5px] max-w-none"
         />
         <span

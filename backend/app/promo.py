@@ -31,27 +31,27 @@ class Bundle:
 
 BUNDLES: tuple[Bundle, ...] = (
     Bundle("glow-duo", "Glow Duo", "Vitamin C + Brightening", "bundle",
-           ("vitamin-c-face-serum", "skin-brightening-face-serum"), "/holiday-sale/bundles/glow-duo.png"),
+           ("vitamin-c-face-serum", "skin-brightening-face-serum"), "/holiday-sale/bundles/glow-duo.webp"),
     Bundle("lip-glow-duo", "Lip & Glow Duo", "Lip + Gluta Glow", "bundle",
-           ("lip-serum", "gluta-glow-face-serum"), "/holiday-sale/bundles/lip-glow-duo.png"),
+           ("lip-serum", "gluta-glow-face-serum"), "/holiday-sale/bundles/lip-glow-duo.webp"),
     Bundle("even-tone-trio", "Even Tone Trio", "Brightening + Dark Spot + Vitamin C", "bundle",
            ("skin-brightening-face-serum", "dark-spot-corrector-face-serum", "vitamin-c-face-serum"),
-           "/holiday-sale/bundles/even-tone-trio.png"),
+           "/holiday-sale/bundles/even-tone-trio.webp"),
     Bundle("fresh-skin-trio", "Fresh Skin Trio", "Hydrating + Aloe Glow + Exfoliating", "bundle",
            ("skin-hydrating-face-serum", "aloe-glow-face-serum", "skin-exfoliating-face-serum"),
-           "/holiday-sale/bundles/fresh-skin-trio.png"),
+           "/holiday-sale/bundles/fresh-skin-trio.webp"),
     # only offered once the Anti Gray Hair Serum is in the catalogue (resolve() skips incomplete sets)
     Bundle("hair-care-duo", "Hair Care Duo", "Hair Growth + Anti Gray", "bundle",
-           ("hair-growth-serum", "anti-gray-hair-serum"), "/holiday-sale/bundles/hair-care-duo.png"),
+           ("hair-growth-serum", "anti-gray-hair-serum"), "/holiday-sale/bundles/hair-care-duo.webp"),
     Bundle("complete-face-ritual", "Complete Face Ritual", "5 face serums in one set", "bundle",
            ("vitamin-c-face-serum", "skin-brightening-face-serum", "skin-hydrating-face-serum",
             "dark-spot-corrector-face-serum", "skin-exfoliating-face-serum"),
-           "/holiday-sale/bundles/complete-face-ritual.png", badge="Best value"),
+           "/holiday-sale/bundles/complete-face-ritual.webp", badge="Best value"),
     Bundle("radiance-set", "The Radiance Set", "Vitamin C · Brightening · Hydrating", "gift",
            ("vitamin-c-face-serum", "skin-brightening-face-serum", "skin-hydrating-face-serum"),
-           "/holiday-sale/gifts/radiance-set.png"),
+           "/holiday-sale/gifts/radiance-set.webp"),
     Bundle("glow-set", "The Glow Set", "Aloe Glow · Lip Serum · Anti-Aging", "gift",
-           ("aloe-glow-face-serum", "lip-serum", "anti-aging-face-serum"), "/holiday-sale/gifts/glow-set.png"),
+           ("aloe-glow-face-serum", "lip-serum", "anti-aging-face-serum"), "/holiday-sale/gifts/glow-set.webp"),
 )
 BUNDLES_BY_KEY = {b.key: b for b in BUNDLES}
 
