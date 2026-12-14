@@ -32,6 +32,12 @@ class Settings(BaseSettings):
     stripe_secret_key: str = ""
     stripe_publishable_key: str = ""
 
+    # ── Holiday sale (UK time: GMT = UTC+0 in December/January) ──
+    # Sale prices apply automatically between these instants; bundles and gift sets can only be bought while live.
+    holiday_start: str = "2026-12-12T00:00:00+00:00"
+    holiday_end: str = "2027-01-10T23:59:59+00:00"
+    holiday_single_pct: int = 40
+    holiday_bundle_pct: int = 50
 
     # ── Email ──
     smtp_host: str = ""

@@ -2,28 +2,46 @@
 
 import Image from "next/image";
 import { toast } from "sonner";
+import { usePrice } from "@/components/store/currency-provider";
+import { productCartItem, shortName, type DealProduct, type HolidaySale } from "@/lib/holiday-sale";
 import { useCart } from "@/store/cart";
 import { SINGLE_SERUMS, type SingleSerum } from "./data";
 
-export type LiveProductLookup = Record<
-  string,
-  { id: string; slug: string; name: string; price: number; image: string; stock: number }
->;
+type Card = { look: SingleSerum; deal: DealProduct };
 
-export function SinglesSection({ liveProducts = {} }: { liveProducts?: LiveProductLookup }) {
+/** The designed cards first (in their order), then any other serum in the catalogue with a plain look. */
+function cards(products: DealProduct[]): Card[] {
+  const bySlug = new Map(products.map((p) => [p.slug, p]));
+  const designed = SINGLE_SERUMS.flatMap((look) => {
+    const deal = bySlug.get(look.slug);
+    return deal ? [{ look, deal }] : [];
+  });
+  const rest = products
+    .filter((p) => !SINGLE_SERUMS.some((l) => l.slug === p.slug))
+    .map((deal) => ({
+      deal,
+      look: {
+        slug: deal.slug,
+        titleLines: [shortName(deal.name)],
+        fullName: deal.name,
+        category: /hair/i.test(deal.slug) ? "Hair serum" : /lip/i.test(deal.slug) ? "Lip serum" : "Face serum",
+        image: deal.image,
+        cardBg: "#F7F3EC",
+        imgGradientEnd: "#F7F3EC",
+      },
+    }));
+  return [...designed, ...rest];
+}
+
+export function SinglesSection({ sale }: { sale: HolidaySale }) {
   const add = useCart((s) => s.add);
+  const formatPrice = usePrice();
+  const pct = sale.singlePct;
 
-  function handleAdd(serum: SingleSerum) {
-    const live = liveProducts[serum.slug];
-    add({
-      id: live?.id ?? `holiday-single:${serum.slug}`,
-      slug: serum.slug,
-      name: serum.fullName,
-      price: serum.saleCents,
-      image: serum.image,
-      stock: live?.stock ?? 50,
-    });
-    toast.success(`${serum.fullName} added to basket`);
+  function handleAdd({ look, deal }: Card) {
+    if (deal.stock <= 0) return;
+    add(productCartItem(deal, deal.image));
+    toast.success(`${look.fullName} added to basket`);
   }
 
   return (
@@ -31,23 +49,25 @@ export function SinglesSection({ liveProducts = {} }: { liveProducts?: LiveProdu
       <div className="flex flex-col justify-between gap-[20px] lg:flex-row lg:items-end">
         <div className="flex flex-col gap-[10px]">
           <p className="font-[family-name:var(--font-dm-sans)] text-[12px] font-semibold uppercase tracking-[0.28em] text-[#5C6A63]">
-            Singles · 40% off
+            Singles · {pct}% off
           </p>
           <h2 className="font-[family-name:var(--font-cormorant)] text-[40px] font-medium leading-none text-[#16201C] sm:text-[56px]">
-            Every serum, <em className="font-medium italic text-[#B3263A]">40% off</em>
+            Every serum, <em className="font-medium italic text-[#B3263A]">{pct}% off</em>
           </h2>
         </div>
 
         <div className="max-w-[420px] font-[family-name:var(--font-dm-sans)] text-[16px] font-normal leading-[1.6] text-[#5C6A63]">
           <p>
-            Every price already includes the holiday discount. Prices
-            <br className="hidden sm:inline" /> in £ and include VAT.
+            Every price already includes the holiday discount.
+            <br className="hidden sm:inline" /> Prices include VAT.
           </p>
         </div>
       </div>
 
       <div className="grid grid-cols-1 gap-[22px] pt-[2px] sm:grid-cols-2 lg:grid-cols-4">
-        {SINGLE_SERUMS.map((serum) => (
+        {cards(sale.products).map((card) => {
+          const { look: serum, deal } = card;
+          return (
           <article
             key={serum.slug}
             className="flex h-[457.48px] flex-col rounded-[6px] border border-[#E6E2DC] p-[17px] shadow-[0_10px_20px_0_rgba(0,0,0,0.1)]"
@@ -69,10 +89,10 @@ export function SinglesSection({ liveProducts = {} }: { liveProducts?: LiveProdu
                 className="mx-auto mt-[18px] h-[208px] w-[202.5px] object-contain"
               />
               <span className="absolute left-[10px] top-[10px] rounded-[2px] bg-[#D7263D] px-[8px] py-[4px] font-[family-name:var(--font-inter)] text-[12px] font-extrabold leading-none text-white">
-                −40%
+                −{pct}%
               </span>
               <span className="absolute right-[10px] top-[10px] bg-black px-[7px] py-[4px] font-[family-name:var(--font-inter)] text-[9.5px] font-bold uppercase leading-none tracking-[0.14em] text-white">
-                Black Friday
+                Holiday
               </span>
             </div>
 
@@ -94,28 +114,30 @@ export function SinglesSection({ liveProducts = {} }: { liveProducts?: LiveProdu
               <div className="mt-auto flex flex-col">
                 <div className="flex items-baseline gap-[9.6px] pb-[4px] pt-[6px]">
                   <span className="font-[family-name:var(--font-inter)] text-[14px] font-normal leading-[22.4px] text-[#8A8A8A] line-through">
-                    {serum.regularPrice}
+                    {formatPrice(deal.regularPrice)}
                   </span>
                   <span className="font-[family-name:var(--font-inter)] text-[21px] font-bold leading-none text-black">
-                    {serum.salePrice}
+                    {formatPrice(deal.price)}
                   </span>
                 </div>
 
                 <p className="pb-[14px] font-[family-name:var(--font-inter)] text-[12px] font-bold leading-normal text-[#D7263D]">
-                  {serum.savingsText}
+                  Save {formatPrice(deal.regularPrice - deal.price)} · {pct}% off
                 </p>
 
                 <button
                   type="button"
-                  onClick={() => handleAdd(serum)}
-                  className="w-full cursor-pointer rounded-[2px] border border-black bg-black px-[28px] py-[11.5px] text-center font-[family-name:var(--font-inter)] text-[12px] font-semibold uppercase tracking-[0.06em] text-white transition-colors hover:bg-[#1f1f1f]"
+                  onClick={() => handleAdd(card)}
+                  disabled={deal.stock <= 0}
+                  className="w-full cursor-pointer rounded-[2px] border border-black bg-black px-[28px] py-[11.5px] text-center font-[family-name:var(--font-inter)] text-[12px] font-semibold uppercase tracking-[0.06em] text-white transition-colors hover:bg-[#1f1f1f] disabled:cursor-not-allowed disabled:opacity-50"
                 >
-                  Add to basket
+                  {deal.stock > 0 ? "Add to basket" : "Sold out"}
                 </button>
               </div>
             </div>
           </article>
-        ))}
+          );
+        })}
       </div>
     </section>
   );

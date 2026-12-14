@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, DM_Sans, Inter } from "next/font/google";
-import { getProducts } from "@/lib/queries";
+import { getHolidaySale } from "@/lib/queries";
 import {
   HolidayAnnouncementStrip,
   HolidayHero,
   HolidayOffersStrip,
 } from "@/components/holiday-sale/hero";
-import { SinglesSection, type LiveProductLookup } from "@/components/holiday-sale/singles-section";
+import { SinglesSection } from "@/components/holiday-sale/singles-section";
 import { BundlesSection } from "@/components/holiday-sale/bundles-section";
 import { GiftsAndSkinSection } from "@/components/holiday-sale/gifts-and-skin";
 import {
@@ -40,23 +40,13 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: "Holiday Sale — 40% Off Serums & 50% Off Bundles",
   description:
-    "The Dermisque UK Holiday 2026 sale runs 12 December 2026 – 10 January 2027. Enjoy 40% off all 11 serums and 50% off serum bundles and gift sets.",
+    "The Dermisque UK Holiday 2026 sale runs 12 December 2026 – 10 January 2027. Enjoy 40% off every serum and 50% off serum bundles and gift sets.",
   alternates: { canonical: "/holiday-sale" },
 };
 
 export default async function HolidaySalePage() {
-  const products = await getProducts().catch(() => []);
-  const liveProducts: LiveProductLookup = {};
-  for (const p of products) {
-    liveProducts[p.slug] = {
-      id: p.id,
-      slug: p.slug,
-      name: p.name,
-      price: p.price,
-      image: p.image,
-      stock: p.stock,
-    };
-  }
+  // prices come from the API, so the page always shows what checkout will charge
+  const sale = await getHolidaySale();
 
   return (
     <div
@@ -74,9 +64,9 @@ export default async function HolidaySalePage() {
       <div id="holiday-sale-main" className="flex w-full flex-col items-center gap-[50px]">
         <HolidayHero />
         <HolidayOffersStrip />
-        <SinglesSection liveProducts={liveProducts} />
-        <BundlesSection />
-        <GiftsAndSkinSection />
+        <SinglesSection sale={sale} />
+        <BundlesSection sale={sale} />
+        <GiftsAndSkinSection sale={sale} />
         <HolidayCalendarSection />
         <HolidayCountdownSection />
         <OfferTermsAndFaqsSection />

@@ -39,7 +39,7 @@ const OFFER_CARDS = [
     href: "#singles",
     pct: "40%",
     title: "Off every serum",
-    lines: ["All 11 face, lip and hair serums"],
+    lines: ["All face, lip and hair serums"],
     widthClass: "w-[357.33px]",
     padClass: "pt-[38.09px] pr-[26px] pb-[38.1px] pl-[46px]",
     pctWidthClass: "w-[72.25px]",

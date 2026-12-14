@@ -2,27 +2,33 @@
 
 import Image from "next/image";
 import { toast } from "sonner";
+import { usePrice } from "@/components/store/currency-provider";
+import { bundleCartItem, shortName, type DealBundle, type HolidaySale } from "@/lib/holiday-sale";
 import { useCart } from "@/store/cart";
 import { HOLIDAY_BUNDLES, type HolidayBundle } from "./data";
 
-export function BundlesSection() {
-  const add = useCart((s) => s.add);
+const COUNT_WORDS = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight"];
 
-  function handleAddBundle(bundle: HolidayBundle) {
-    add({
-      id: bundle.id,
-      slug: bundle.id.replace("holiday-bundle:", ""),
-      name: `${bundle.name} (Holiday bundle)`,
-      price: bundle.saleCents,
-      image: bundle.image,
-      stock: 50,
-    });
-    toast.success(`${bundle.name} added to basket`);
+export function BundlesSection({ sale }: { sale: HolidaySale }) {
+  const add = useCart((s) => s.add);
+  const formatPrice = usePrice();
+  const pct = sale.bundlePct;
+  // a bundle is only shown when the API offers it (every serum in it is in the catalogue)
+  const byKey = new Map(sale.bundles.map((b) => [b.key, b]));
+  const bundles = HOLIDAY_BUNDLES.flatMap((look) => {
+    const deal = byKey.get(look.key);
+    return deal ? [{ look, deal }] : [];
+  });
+
+  function handleAddBundle(look: HolidayBundle, deal: DealBundle) {
+    if (deal.stock <= 0) return;
+    add(bundleCartItem(deal));
+    toast.success(`${look.name} added to basket`);
   }
 
   return (
     <>
-      {/* Serum bundles · 50% off */}
+      {/* Serum bundles */}
       <section
         id="bundles"
         className="relative w-full overflow-hidden bg-[#092620] py-[50px] scroll-mt-24"
@@ -65,10 +71,10 @@ export function BundlesSection() {
           <div className="flex flex-col justify-between gap-[20px] lg:flex-row lg:items-end">
             <div className="flex flex-col gap-[10px]">
               <p className="font-[family-name:var(--font-dm-sans)] text-[12px] font-semibold uppercase tracking-[0.28em] text-[#BFD0C7]">
-                Serum bundles · 50% off
+                Serum bundles · {pct}% off
               </p>
               <h2 className="font-[family-name:var(--font-cormorant)] text-[40px] font-medium leading-none text-[#F5EEDF] sm:text-[56px]">
-                Six doors to <em className="font-medium italic text-[#E7CE97]">bigger savings</em>
+                {COUNT_WORDS[bundles.length] ?? bundles.length} doors to <em className="font-medium italic text-[#E7CE97]">bigger savings</em>
               </h2>
             </div>
 
@@ -81,9 +87,9 @@ export function BundlesSection() {
           </div>
 
           <div className="grid grid-cols-1 gap-[22px] md:grid-cols-2 lg:grid-cols-3">
-            {HOLIDAY_BUNDLES.map((bundle) => (
+            {bundles.map(({ look: bundle, deal }, idx) => (
               <article
-                key={bundle.id}
+                key={bundle.key}
                 className={`flex flex-col overflow-hidden rounded-[20px] bg-[#164B40] ${
                   bundle.bestValue
                     ? "border-2 border-[#C8A15A]"
@@ -104,7 +110,7 @@ export function BundlesSection() {
                     className="absolute left-[14px] top-[12px] font-[family-name:var(--font-cormorant)] text-[44px] font-semibold leading-none text-white"
                     style={{ textShadow: "0px 4px 14px rgba(0, 0, 0, 0.5)" }}
                   >
-                    {bundle.number}
+                    {String(idx + 1).padStart(2, "0")}
                   </span>
                 </div>
 
@@ -115,7 +121,7 @@ export function BundlesSection() {
                     className="absolute right-[10px] top-[8.05px] flex size-[75.91px] flex-col items-center justify-center rounded-[32px] border-2 border-dashed border-[#E7CE97]"
                   >
                     <span className="font-[family-name:var(--font-dm-sans)] text-[16px] font-bold leading-none text-[#E7CE97]">
-                      50%
+                      {pct}%
                     </span>
                     <span className="mt-[2px] font-[family-name:var(--font-dm-sans)] text-[8.5px] font-bold leading-none tracking-[0.14em] text-[#E7CE97]">
                       OFF
@@ -146,13 +152,13 @@ export function BundlesSection() {
                   </p>
 
                   <ul className="flex flex-1 flex-col">
-                    {bundle.items.map((item) => (
+                    {deal.items.map((item) => (
                       <li
-                        key={item.name}
+                        key={item.slug}
                         className="flex items-center justify-between border-b border-dashed border-[rgba(231,206,151,0.3)] py-[5px] font-[family-name:var(--font-dm-sans)] text-[13px] font-normal leading-[1.6] text-[#DCE6E0]"
                       >
-                        <span>{item.name}</span>
-                        <span className="shrink-0 pl-2">{item.price}</span>
+                        <span>{shortName(item.name)}</span>
+                        <span className="shrink-0 pl-2">{formatPrice(item.regularPrice)}</span>
                       </li>
                     ))}
                   </ul>
@@ -161,23 +167,24 @@ export function BundlesSection() {
                     <div className="flex flex-col">
                       <div className="flex items-baseline gap-[6px]">
                         <span className="font-[family-name:var(--font-dm-sans)] text-[14px] font-normal leading-[1.6] text-[#9DB3A8] line-through">
-                          {bundle.regularPrice}
+                          {formatPrice(deal.regularPrice)}
                         </span>
                         <span className="font-[family-name:var(--font-dm-sans)] text-[26px] font-bold leading-none text-white">
-                          {bundle.salePrice}
+                          {formatPrice(deal.price)}
                         </span>
                       </div>
                       <span className="mt-[2px] font-[family-name:var(--font-dm-sans)] text-[12px] font-bold leading-[1.6] text-[#E7CE97]">
-                        {bundle.savingsText}
+                        You save {formatPrice(deal.regularPrice - deal.price)}
                       </span>
                     </div>
 
                     <button
                       type="button"
-                      onClick={() => handleAddBundle(bundle)}
-                      className="inline-flex h-[44px] cursor-pointer items-center justify-center rounded-full bg-[#C8A15A] px-[18px] font-[family-name:var(--font-dm-sans)] text-[12.5px] font-bold tracking-[0.06em] text-[#1B140A] transition-opacity hover:opacity-90"
+                      onClick={() => handleAddBundle(bundle, deal)}
+                      disabled={deal.stock <= 0}
+                      className="inline-flex h-[44px] cursor-pointer items-center justify-center rounded-full bg-[#C8A15A] px-[18px] font-[family-name:var(--font-dm-sans)] text-[12.5px] font-bold tracking-[0.06em] text-[#1B140A] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
                     >
-                      Add bundle
+                      {deal.stock > 0 ? "Add bundle" : "Sold out"}
                     </button>
                   </div>
                 </div>
@@ -206,8 +213,8 @@ export function BundlesSection() {
               <span className="text-[#B3263A]">wrapped up</span>
             </h2>
             <p className="pb-[10.7px] font-[family-name:var(--font-dm-sans)] text-[16px] font-normal leading-[1.6] text-[#5C6A63]">
-              Pick a ready-made bundle at 50% off, or choose
-              <br className="hidden sm:inline" /> single serums at 40% off.
+              Pick a ready-made bundle at {pct}% off, or choose
+              <br className="hidden sm:inline" /> single serums at {sale.singlePct}% off.
             </p>
             <a
               href="#bundles"

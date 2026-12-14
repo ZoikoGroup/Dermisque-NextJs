@@ -4,7 +4,10 @@ Used when no Anthropic API key is configured, and as the fallback if the AI call
 """
 
 import re
+from datetime import datetime, timezone
 
+from .. import promo
+from ..config import settings
 from .knowledge import Knowledge, ProductInfo
 
 # concern keyword → category slug
@@ -114,7 +117,21 @@ def answer(kb: Knowledge, message: str, user: dict | None) -> tuple[str, list[Pr
     if _has(t, "shipping", "ship", "delivery", "deliver", "how long", "days", "free shipping", "courier"):
         parts.append("🚚 **Shipping:** free on orders over **$15** (a flat $4.99 below that). Delivery usually takes "
                      "**2–7 days** after dispatch, and we email you a tracking number when it ships.")
-    if _has(t, "coupon", "discount", "code", "offer", "offers", "promo", "cheaper", "sale", "deal", "deals"):
+    start, end = promo.window()
+    sale_on = datetime.now(timezone.utc) <= end  # live, or still to come
+    if sale_on and _has(t, "holiday", "christmas", "xmas", "new year", "boxing day", "combo", "combos", "bundle",
+                        "bundles", "gift set", "gift sets", "gift", "sale", "deal", "deals"):
+        when = f"{start:%d %B} – {end:%d %B %Y}"
+        lead = ("🎄 **The holiday sale is live!**" if promo.is_live() else f"🎄 **The holiday sale runs {when}.**")
+        parts.append(f"{lead} **{settings.holiday_single_pct}% off every serum** and "
+                     f"**{settings.holiday_bundle_pct}% off serum bundles & gift sets** until {end:%d %B} (23:59 UK "
+                     f"time) — prices already include the discount (codes can't be combined). "
+                     f"[Shop the holiday sale]({promo.PAGE_PATH})")
+    elif _has(t, "coupon", "discount", "code", "offer", "offers", "promo", "cheaper"):
+        if promo.is_live():
+            parts.append("Discount codes are paused while **holiday sale** prices are live — every serum is already "
+                         f"{settings.holiday_single_pct}% off. [Shop the sale]({promo.PAGE_PATH})")
+    if not promo.is_live() and _has(t, "coupon", "discount", "code", "offer", "offers", "promo", "cheaper"):
         codes = "\n".join(f"- **{c['code']}** — {c['description']}" for c in kb.coupons) or "- **NEW30** — 30% off your first order"
         parts.append(f"🎁 Current codes:\n{codes}\n\nEnter the code in your bag or at checkout.")
     if _has(t, "payment", "pay", "cod", "cash on delivery", "card", "visa", "mastercard", "amex", "paypal"):
