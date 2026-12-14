@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useState } from "react";
 import { CALENDAR_DAYS, HOLIDAY_FAQS, OFFER_TERMS } from "./data";
 
@@ -135,23 +136,31 @@ export function HolidayCountdownSection() {
 
   return (
     <section className="relative flex min-h-[495.01px] w-full items-center justify-center overflow-hidden bg-[#0B241F] px-[20px] py-[90px]">
-      <img
-        src="/holiday-sale/countdown-bg.png"
+      <Image
+        src="/holiday-sale/countdown-bg.webp"
         alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-35"
+        fill
+        sizes="100vw"
+        className="pointer-events-none object-cover opacity-35"
       />
 
       {/* Top-left corner red ribbon */}
       <div aria-hidden="true" className="pointer-events-none absolute left-0 top-0 z-10">
-        <img
+        <Image
           src="/holiday-sale/ribbon-countdown-1.svg"
           alt=""
+          width={106}
+          height={173}
+          unoptimized
           className="absolute left-[1px] top-[-0.84px] h-[173px] w-[106px] max-w-none"
         />
-        <img
+        <Image
           src="/holiday-sale/ribbon-countdown-2.svg"
           alt=""
+          width={88}
+          height={32}
+          unoptimized
           className="absolute left-[48px] top-[30.16px] h-[32px] w-[88px] max-w-none"
         />
       </div>

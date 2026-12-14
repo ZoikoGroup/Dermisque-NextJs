@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { toast } from "sonner";
 import { useCart } from "@/store/cart";
 import { HOLIDAY_BUNDLES, type HolidayBundle } from "./data";
@@ -42,14 +43,20 @@ export function BundlesSection() {
 
         {/* Corner red ribbon */}
         <div aria-hidden="true" className="pointer-events-none absolute left-0 top-0 z-10">
-          <img
+          <Image
             src="/holiday-sale/ribbon-bundles-1.svg"
             alt=""
+            width={106}
+            height={173}
+            unoptimized
             className="absolute left-[1px] top-[-0.69px] h-[173px] w-[106px] max-w-none"
           />
-          <img
+          <Image
             src="/holiday-sale/ribbon-bundles-2.svg"
             alt=""
+            width={88}
+            height={32}
+            unoptimized
             className="absolute left-[48px] top-[30.31px] h-[32px] w-[88px] max-w-none"
           />
         </div>
@@ -85,9 +92,12 @@ export function BundlesSection() {
               >
                 {/* Header image */}
                 <div className="relative h-[210px] w-full shrink-0 overflow-hidden bg-[#4A1A04]">
-                  <img
+                  <Image
                     src={bundle.image}
                     alt={`Dermisque ${bundle.name} serums`}
+                    width={358}
+                    height={210}
+                    sizes="(min-width: 1024px) 360px, (min-width: 768px) 50vw, 100vw"
                     className="h-full w-full object-cover"
                   />
                   <span
@@ -207,30 +217,39 @@ export function BundlesSection() {
             </a>
           </div>
 
-          {/* Desktop exact Figma positioning (subtracting 40px left / 20px top shadow padding baked into exported PNGs) */}
+          {/* Desktop exact Figma positioning (subtracting 40px left / 20px top shadow padding baked into exported WebPs) */}
           <div className="relative hidden h-[295.73px] w-full lg:block">
-            <img
-              src="/holiday-sale/ritual/ritual-1.png"
+            <Image
+              src="/holiday-sale/ritual/ritual-1.webp"
               alt="Dermisque 3X Dark Spot Corrector serum and box"
+              width={267}
+              height={347}
+              sizes="267px"
               className="pointer-events-none absolute left-[-51.95px] top-[-5.63px] h-[347px] w-[267px] max-w-none"
             />
-            <img
-              src="/holiday-sale/ritual/ritual-2.png"
+            <Image
+              src="/holiday-sale/ritual/ritual-2.webp"
               alt="Dermisque 3X Aloe Glow serum and box"
+              width={297}
+              height={376}
+              sizes="297px"
               className="pointer-events-none absolute left-[152.79px] top-[-30px] z-10 h-[376px] w-[297px] max-w-none"
             />
-            <img
-              src="/holiday-sale/ritual/ritual-3.png"
+            <Image
+              src="/holiday-sale/ritual/ritual-3.webp"
               alt="Dermisque 3X Skin Brightening serum and box"
+              width={267}
+              height={349}
+              sizes="267px"
               className="pointer-events-none absolute left-[387.63px] top-[-6.28px] h-[348.5px] w-[267px] max-w-none"
             />
           </div>
 
           {/* Responsive fallback for smaller screens */}
           <div className="grid grid-cols-3 items-center gap-2 lg:hidden">
-            <img src="/holiday-sale/ritual/ritual-1.png" alt="Dermisque 3X Dark Spot Corrector serum and box" className="w-full h-auto" />
-            <img src="/holiday-sale/ritual/ritual-2.png" alt="Dermisque 3X Aloe Glow serum and box" className="w-full h-auto scale-105" />
-            <img src="/holiday-sale/ritual/ritual-3.png" alt="Dermisque 3X Skin Brightening serum and box" className="w-full h-auto" />
+            <Image src="/holiday-sale/ritual/ritual-1.webp" alt="Dermisque 3X Dark Spot Corrector serum and box" width={267} height={347} sizes="33vw" className="w-full h-auto" />
+            <Image src="/holiday-sale/ritual/ritual-2.webp" alt="Dermisque 3X Aloe Glow serum and box" width={297} height={376} sizes="33vw" className="w-full h-auto scale-105" />
+            <Image src="/holiday-sale/ritual/ritual-3.webp" alt="Dermisque 3X Skin Brightening serum and box" width={267} height={349} sizes="33vw" className="w-full h-auto" />
           </div>
         </div>
       </section>

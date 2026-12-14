@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { toast } from "sonner";
 import { useCart } from "@/store/cart";
 import { SINGLE_SERUMS, type SingleSerum } from "./data";
@@ -59,9 +60,12 @@ export function SinglesSection({ liveProducts = {} }: { liveProducts?: LiveProdu
                 backgroundImage: `radial-gradient(circle at 50% 92%, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0) 55%), linear-gradient(180deg, rgba(255, 255, 255, 1) 0%, ${serum.imgGradientEnd} 100%)`,
               }}
             >
-              <img
+              <Image
                 src={serum.image}
                 alt={serum.fullName}
+                width={203}
+                height={208}
+                sizes="203px"
                 className="mx-auto mt-[18px] h-[208px] w-[202.5px] object-contain"
               />
               <span className="absolute left-[10px] top-[10px] rounded-[2px] bg-[#D7263D] px-[8px] py-[4px] font-[family-name:var(--font-inter)] text-[12px] font-extrabold leading-none text-white">

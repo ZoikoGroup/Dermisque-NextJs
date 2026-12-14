@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { toast } from "sonner";
 import { useCart } from "@/store/cart";
@@ -29,14 +30,20 @@ export function GiftsAndSkinSection() {
       >
         {/* Top-right corner red ribbon */}
         <div aria-hidden="true" className="pointer-events-none absolute right-0 top-0 z-10">
-          <img
+          <Image
             src="/holiday-sale/ribbon-gifts-1.svg"
             alt=""
+            width={174}
+            height={107}
+            unoptimized
             className="absolute right-[-0.5px] top-[-0.44px] h-[106.81px] w-[173.5px] max-w-none"
           />
-          <img
+          <Image
             src="/holiday-sale/ribbon-gifts-2.svg"
             alt=""
+            width={33}
+            height={89}
+            unoptimized
             className="absolute right-[30.73px] top-[47.08px] h-[88.15px] w-[32.41px] max-w-none"
           />
         </div>
@@ -73,10 +80,13 @@ export function GiftsAndSkinSection() {
                     className="absolute left-1/2 top-0 h-[70px] w-[26px] -translate-x-1/2"
                     style={{ background: gift.ribbonGradient }}
                   />
-                  <img
+                  <Image
                     src="/holiday-sale/gift-bow.svg"
                     alt=""
                     aria-hidden="true"
+                    width={120}
+                    height={60}
+                    unoptimized
                     className="pointer-events-none absolute left-1/2 top-[-30px] z-20 h-[60px] w-[120px] -translate-x-1/2"
                   />
                 </div>
@@ -86,9 +96,12 @@ export function GiftsAndSkinSection() {
                   className="relative z-10 -mt-[10px] overflow-hidden rounded-b-[18px] shadow-[0_18px_34px_0_rgba(90,40,30,0.15)]"
                   style={{ width: `${gift.imageWidth}px`, maxWidth: "calc(100% - 40px)", height: `${gift.imageHeight}px` }}
                 >
-                  <img
+                  <Image
                     src={gift.image}
                     alt={`Dermisque ${gift.name}`}
+                    width={gift.imageWidth}
+                    height={Math.round(gift.imageHeight)}
+                    sizes="(min-width: 1024px) 300px, 90vw"
                     className="h-full w-full object-cover"
                   />
                 </div>
@@ -176,9 +189,12 @@ export function GiftsAndSkinSection() {
                   className="h-full w-full overflow-hidden rounded-[102px] border-[6px] border-[#FBF7F0]"
                   style={{ background: skin.innerGradient }}
                 >
-                  <img
+                  <Image
                     src={skin.image}
                     alt={skin.title}
+                    width={192}
+                    height={192}
+                    sizes="192px"
                     className="h-full w-full object-cover"
                   />
                 </div>
