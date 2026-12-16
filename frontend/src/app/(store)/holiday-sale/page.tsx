@@ -37,11 +37,17 @@ const inter = Inter({
   display: "swap",
 });
 
+const META_TITLE = "Skincare Offers: 40% Off Serums & 50% Off Gifts | Dermisque UK";
+const META_DESCRIPTION =
+  "Discover Dermisque UK offers with 40% off selected serums and 50% off approved gift bundles. Explore eligible skincare products and gift options.";
+
 export const metadata: Metadata = {
-  title: "Holiday Sale — 40% Off Serums & 50% Off Bundles",
-  description:
-    "The Dermisque UK Holiday 2026 sale runs 12 December 2026 – 10 January 2027. Enjoy 40% off every serum and 50% off serum bundles and gift sets.",
+  // absolute: the title already carries the brand, so skip the layout's "%s | Dermisque" template
+  title: { absolute: META_TITLE },
+  description: META_DESCRIPTION,
   alternates: { canonical: "/holiday-sale" },
+  // a page-level openGraph replaces the layout's, so restate the share image
+  openGraph: { title: META_TITLE, description: META_DESCRIPTION, url: "/holiday-sale", images: ["/logo.png"] },
 };
 
 export default async function HolidaySalePage() {
