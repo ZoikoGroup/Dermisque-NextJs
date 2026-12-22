@@ -80,7 +80,7 @@ export function HolidaySalePopup({ campaign }: { campaign: Campaign }) {
             {/* photo */}
             <div className="relative h-56 overflow-hidden bg-[#F4EEE6] sm:h-72 md:h-auto md:min-h-[27rem]">
               <Image
-                src="/holiday-sale/gifts/radiance-set.png"
+                src="/holiday-sale/gifts/radiance-set.webp"
                 alt="Dermisque Radiance gift set: Vitamin C, Skin Brightening and Skin Hydrating serums"
                 fill
                 priority
