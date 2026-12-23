@@ -1,0 +1,43 @@
+# Production stack for Dermisque (runs on the apps VM).
+# Secrets live in /srv/env/dermisque-*.env on the VM, never in git.
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: dermisque-db
+    restart: unless-stopped
+    env_file: /srv/env/dermisque-db.env
+    environment:
+      POSTGRES_DB: dermisque
+      POSTGRES_USER: dermisque
+    volumes:
+      - /srv/data/dermisque-pg:/var/lib/postgresql/data
+    networks: [web]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dermisque -d dermisque"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    image: dermisque-api:latest
+    container_name: dermisque-api
+    restart: unless-stopped
+    env_file: /srv/env/dermisque-api.env
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - /srv/data/dermisque-uploads:/app/uploads
+    networks: [web]
+
+  web:
+    image: dermisque-web:latest
+    container_name: dermisque-web
+    restart: unless-stopped
+    env_file: /srv/env/dermisque-web.env
+    depends_on: [api]
+    networks: [web]
+
+networks:
+  web:
+    external: true
